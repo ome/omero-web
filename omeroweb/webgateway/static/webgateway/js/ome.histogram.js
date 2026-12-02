@@ -110,7 +110,10 @@ window.OME.Histogram = function(element, webgatewayUrl, graphWidth, graphHeight)
         $.getJSON(url, function(data){
             plotJson(data.data, color);
             this.plotStartEnd(window, color);
-        }.bind(this));
+        }.bind(this)).catch(function(err){
+            console.error(err);
+            alert("Error loading histogram");
+        });
     };
 
     // Don't want to rapidly re-load data...
