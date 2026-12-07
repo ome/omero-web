@@ -54,7 +54,7 @@ setup(
         "omero-py>=5.19.0",
         # minimum requirements for `omero web start`
         "concurrent-log-handler>=0.9.20",
-        "Django>=5.2.9,<5.3",
+        "Django>=5.2.20,<5.3",
         "django-pipeline>=4.1.0",
         "django-cors-headers==3.7.0",
         "whitenoise>=5.3.0",
