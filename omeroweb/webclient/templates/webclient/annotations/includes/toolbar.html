@@ -164,11 +164,13 @@
 
     {% if not share %}
     <!-- open-image link -->
-    <button id="show_link_btn" class="btn silver btn_link" title="Link to this {{ manager.obj_type }}">
+    <button id="show_link_btn" class="btn silver btn_link" title="Copy this {{ manager.obj_type }} Link">
         <span></span>
     </button>
     <div id="link_info_popup" class="info_popup" style="right:0px; top:30px; padding:4px; display:none">
-
+    <div id="copy_link_status" role="status" style="display: none; color: #000000; line-height: 1.4; margin-bottom: 6px;">
+      Link Copied!
+    </div>
         <table>
           <tr><td>
             <!-- In 'batch_annotate' panel we have 'link_string'. In 'metadata_general' we use js to get value -->
