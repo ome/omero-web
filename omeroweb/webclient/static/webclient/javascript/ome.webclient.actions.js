@@ -1008,6 +1008,7 @@ OME.showScriptList = function(event) {
     // show menu - load if empty
     // $('#scriptList').css('visibility', 'visible');
     $('#scriptList').show();
+    $('#scriptSearch').trigger('focus');
     if ($("#scriptList a").length === 0){  // if none loaded yet...
         var $scriptLink = $(this);
         var $scriptSpinner = $("#scriptSpinner").show();
@@ -1046,7 +1047,7 @@ OME.showScriptList = function(event) {
             if (WEBCLIENT.current_admin_privileges.indexOf("WriteScriptRepo") > -1) {
                 html += "<li><a class='upload_script' href='" + WEBCLIENT.URLS.script_upload + "'>Upload Script</a></li>";
             }
-            html = "<ul>" + html + "</ul>";
+            html = "<ul class='script_menu'>" + html + "</ul>";
 
             // In case multiple requests are sent at once, don't duplicate menu
             if ($("#scriptList a").length === 0) {
@@ -1055,6 +1056,7 @@ OME.showScriptList = function(event) {
 
             $('#scriptList ul ul').hide();
             $scriptSpinner.hide();
+            $("#scriptSearch").trigger("input");
       }, "json");
     }
 };

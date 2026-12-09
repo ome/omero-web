@@ -577,8 +577,16 @@
 
 		/* Script Sub Menu */
 
-	    .dropdown_menu ul {
-			visibility: hidden;
+		#scriptSearch {
+			display: block;
+			box-sizing: border-box;
+			width: calc(100% - 24px);
+			margin: 12px;
+			padding: 8px 12px;
+		}
+		
+	    .dropdown_menu ul { 
+			visibility: hidden; 
 			left: 0px;
 	        margin: 0;
 			position:absolute;
