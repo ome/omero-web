@@ -23,8 +23,11 @@
         <!-- Script launcher -->
         <span id="scriptButton" class="scriptButton toolbar_button" href="{% url 'list_scripts' %}" title="Run Script"></span>
         <div id="scriptList" class="sub_menu info_panel" style="min-width: 200px !important">
-        <img id="scriptSpinner" style="display:none" src="{% static "webgateway/img/spinner.gif" %}" />
+            <input id="scriptSearch" type="search" placeholder="Search scripts" aria-label="Search scripts">      
+            <img id="scriptSpinner" style="display:none" src="{% static "webgateway/img/spinner.gif" %}" />
             <!-- script list-items loaded here by AJAX -->
+
+            <ul id="scriptSearchResults" class="menulist" style="display: none"></ul>
         </div>
     </li>
 

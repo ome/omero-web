@@ -110,9 +110,9 @@ Number.prototype.filesizeformat = function (round) {
     /*
     Formats the value like a 'human-readable' file size (i.e. 13 KB, 4.1 MB,
     102 bytes, etc).*/
-    
+
     if (round === undefined || !isInt(round)) round = 2;
-    
+
     var bytes = this;
     if (bytes < 1024) {
         return bytes + ' B';
@@ -127,12 +127,12 @@ Number.prototype.filesizeformat = function (round) {
     } else {
         return (bytes / (1024*1024*1024*1024*1024)).toFixed(round) + ' PB';
     }
-    
+
 };
 
 Number.prototype.lengthformat = function (round) {
     if (round === undefined || !isInt(round)) round = 2;
-    
+
     var length = this;
     if (length < 0.001) {
         return (length * 1000 * 1000).toFixed(round) + ' pm';
@@ -281,7 +281,7 @@ OME.openScriptWindow = function(event, width, height) {
 
     if (script_url.indexOf('script_upload') > -1) {
         OME.openCenteredWindow(script_url, width, 300);
-        return;
+        return false;
     }
 
     // selected is list of {'id':'image-123'} etc.
@@ -322,6 +322,7 @@ OME.openScriptWindow = function(event, width, height) {
         }
         script_url += "?" + args.join("&");
     }
+    console.log(script_url);
     OME.openCenteredWindow(script_url, width, height);
     return false;
 };
@@ -797,7 +798,7 @@ OME.login_dialog = function(login_url, callback) {
             if ( ! data ) {
 
                 data = options;     // save for later ref (E.g. destroy())
-                
+
                 var $headers = $(options.head, $this);
                 // for each 'column'...
                 $headers.each(function(column) {
@@ -872,13 +873,13 @@ OME.login_dialog = function(login_url, callback) {
                 });
 
                 $this.data('elementsorter', data);
-                
+
             }
         });
     },
 
     destroy: function() {
-        
+
         return this.each(function(){
             //var $this = $(this),
             //    data = $this.data('elementsorter');

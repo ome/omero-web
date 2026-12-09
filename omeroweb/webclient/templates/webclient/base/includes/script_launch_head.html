@@ -34,32 +34,47 @@
         $("#scriptList.sub_menu").on('click', 'a', OME.openScriptWindow);
 
         $("#scriptList.sub_menu").on('click', 'a', function(event) {
-            var $a = $(event.target),
-                script_url = $a.attr('href');
-            if (script_url != "#") {
-                // Clicked on script - handled by OME.openScriptWindow above
-                $("#scriptList").hide();
-                return false;
-            }
-
-            // we have clicked on <a> within a <li>, with sibling <ul>
-            var $li = $a.parent(),
-                $ul = $li.children('ul');
-            if ($li.hasClass('menu_back')) {
-                $li.parent().parent().siblings().show();
-                $li.parent().hide();
-                $li.parent().siblings('a').show();
-            } else {
-                $ul.show();
-                $li.siblings().hide();
-                $a.hide();
-            }
+            $("#scriptList").hide();
         });
 
         $("#scriptButton").on('click',
             {webindex: "{% url 'webindex' %}"},
             OME.showScriptList
         );
+
+        $("#scriptSearch").on("click", function(event) {
+            // Prevents clicking the search box from closing the menu.
+            event.stopPropagation();
+        });
+
+        $("#scriptSearch").on("input", function() {
+            var query = $(this).val().toLowerCase();
+            var $menu = $("#scriptList ul.script_menu");
+
+            // The script list may still be loading.
+            if (!$menu.length) return;
+
+            var isMatch = function($link) {
+                return !query || $link.text().toLowerCase().includes(query);
+            };
+
+            $menu.find("a.script_link").each(function() {
+                $(this).toggle(isMatch($(this)));
+            });
+
+            // Hide folder sections that have no matching scripts.
+            $menu.find("div.script_list_container").each(function() {
+                var matches = $(this).find("a.script_link").filter(function() {
+                    return isMatch($(this));
+                });
+                $(this).toggle(matches.length > 0);
+            });
+
+            // "Upload Script" is not a script, so hide it while filtering.
+            $menu.children("li").toggle(!query);
+        });
+
+
     });
 
 </script>

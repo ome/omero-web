@@ -1008,45 +1008,56 @@ OME.showScriptList = function(event) {
     // show menu - load if empty
     // $('#scriptList').css('visibility', 'visible');
     $('#scriptList').show();
-    if ($("#scriptList li").length === 0){  // if none loaded yet...
+    $('#scriptSearch').trigger('focus');
+    if ($("#scriptList a").length === 0){  // if none loaded yet...
         var $scriptLink = $(this);
         var $scriptSpinner = $("#scriptSpinner").show();
         var script_list_url = $(this).attr('href');
         $.get(script_list_url, function(data) {
 
-            var build_ul = function(script_data) {
-                var html = "";
+            var build_ul = function(script_data, folder_name) {
+                var html = "<div class='script_list_container'><h2>" + folder_name + "</h2>";
+                var to_build = [];
+                var count_items = 0;
                 for (var i=0; i<script_data.length; i++) {
                     var li = script_data[i],   // dict of 'name' and 'ul' for menu items OR 'id' for scripts
                         name = li.name;
                     if (li.id) {
+                        count_items++;
                         name = OME.formatScriptName(name);
-                        html += "<li><a href='" + event.data.webindex + "script_ui/"+ li.id + "/'>" + name + "</a></li>";
+                        html += "<a class='script_link' href='" + event.data.webindex + "script_ui/"+ li.id + "/'>" + name + "</a>";
                     } else {
-                        html += "<li class='menuItem'><a href='#'>" + name + "</a>";
-                        // sub-menus have a 'BACK' button at the top
-                        html += "<ul><li class='menu_back'><a href='#'>back</a></li>" + build_ul(li.ul) + "</ul>";
-                        html += "</li>";
+                        to_build.push(li);
                     }
                 }
+                html += "</div>";
+                if (count_items === 0) {
+                    // Reset html section content since it's just the title
+                    html = "";
+                }
+                to_build.forEach(function(li){
+                    html += build_ul(li.ul, folder_name ? folder_name + " > " + li.name : li.name);
+                });
                 return html;
             };
 
-            var html = build_ul(data);
-
+            var html = "";
             // For Admins, add a 'Upload Script' option.
             if (WEBCLIENT.current_admin_privileges.indexOf("WriteScriptRepo") > -1) {
-                html += "<li><a class='upload_script' href='" + WEBCLIENT.URLS.script_upload + "'>Upload Script</a></li>";
+                html += "<a class='upload_script' href='" + WEBCLIENT.URLS.script_upload + "'>Upload Script</a>";
             }
-            html = "<ul class='menulist'>" + html + "</ul>";
+
+            html += build_ul(data, "");
+            html = "<ul class='script_menu'>" + html + "</ul>";
 
             // In case multiple requests are sent at once, don't duplicate menu
-            if ($("#scriptList li").length === 0) {
+            if ($("#scriptList a").length === 0) {
                 $('#scriptList').append($(html));
             }
 
             $('#scriptList ul ul').hide();
             $scriptSpinner.hide();
+            $("#scriptSearch").trigger("input");
       }, "json");
     }
 };
