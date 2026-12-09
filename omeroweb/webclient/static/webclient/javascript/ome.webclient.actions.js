@@ -1008,6 +1008,7 @@ OME.showScriptList = function(event) {
     // show menu - load if empty
     // $('#scriptList').css('visibility', 'visible');
     $('#scriptList').show();
+    $('#scriptSearch').trigger('focus');
     if ($("#scriptList li").length === 0){  // if none loaded yet...
         var $scriptLink = $(this);
         var $scriptSpinner = $("#scriptSpinner").show();
@@ -1047,6 +1048,7 @@ OME.showScriptList = function(event) {
 
             $('#scriptList ul ul').hide();
             $scriptSpinner.hide();
+            $("#scriptSearch").trigger("input");
       }, "json");
     }
 };

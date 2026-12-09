@@ -60,6 +60,44 @@
             {webindex: "{% url 'webindex' %}"},
             OME.showScriptList
         );
+
+        $("#scriptSearch").on("click", function(event) {
+            // Prevents clicking the search box from closing the menu.
+            event.stopPropagation();
+        });
+
+        $("#scriptSearch").on("input", function() {
+            var query = $(this).val().toLowerCase();
+            var $menu = $("#scriptList").children("ul.menulist").not("#scriptSearchResults");
+            var $results = $("#scriptSearchResults");
+
+            $results.empty();
+
+            // The script list may still be loading.
+            if (!$menu.length) return;
+
+            if (!query) {
+                $results.hide();
+                $menu.show();
+                return;
+            }
+
+            $menu.find("a[href*='/script_ui']").each(function() {
+                var name = $(this).text();
+                if (name.toLowerCase().includes(query)) {
+                    $results.append($("<li>").append($(this).clone()));
+                }
+            });
+
+            if (!$results.children().length) {
+                $results.append($("<li>").text("No matching scripts"));
+            }
+
+            $results.show();
+            
+        });
+
+
     });
 
 </script>
