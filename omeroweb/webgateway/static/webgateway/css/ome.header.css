@@ -584,9 +584,9 @@
 			margin: 12px;
 			padding: 8px 12px;
 		}
-		
-	    .dropdown_menu ul { 
-			visibility: hidden; 
+
+	    .dropdown_menu ul {
+			visibility: hidden;
 			left: 0px;
 	        margin: 0;
 			position:absolute;
@@ -694,10 +694,6 @@ li.menu_back a {
 	background:url(../img/dropdown_left_arrow_hover.png) 0% center no-repeat !important;
 }
 
-.menulist .upload_script {
-	background: url(../img/upload_grey.png) 8px center no-repeat;
-    padding-left: 30px;
-}
 
 #runningStatus {
 	 position:absolute;
@@ -763,7 +759,18 @@ li.menu_back a {
 	font-size: 1.5em;
 	text-shadow: 0 1px 0 rgba(255,255,255,.8);
 	margin: 0;
-	padding: 1em 0 .1em 0;
+	padding: 1em 0 .1em .4em;
+}
+
+.script_menu .upload_script {
+	font-size: 1.5em;
+	padding: 0 0 0 .4em;
+	background: url(../img/upload_grey.png) 8px center no-repeat;
+    padding-left: 30px;
+}
+
+.script_menu {
+	padding-bottom: 1em;
 }
 
 /* Activity Monitor */

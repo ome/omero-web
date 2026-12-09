@@ -1041,12 +1041,13 @@ OME.showScriptList = function(event) {
                 return html;
             };
 
-            var html = build_ul(data, "");
-
+            var html = "";
             // For Admins, add a 'Upload Script' option.
             if (WEBCLIENT.current_admin_privileges.indexOf("WriteScriptRepo") > -1) {
-                html += "<li><a class='upload_script' href='" + WEBCLIENT.URLS.script_upload + "'>Upload Script</a></li>";
+                html += "<a class='upload_script' href='" + WEBCLIENT.URLS.script_upload + "'>Upload Script</a>";
             }
+
+            html += build_ul(data, "");
             html = "<ul class='script_menu'>" + html + "</ul>";
 
             // In case multiple requests are sent at once, don't duplicate menu
