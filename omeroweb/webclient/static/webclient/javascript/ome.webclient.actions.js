@@ -26,6 +26,27 @@ if (typeof OME === "undefined") {
     OME = {};
 }
 
+OME.copyObjectLink = function(link) {
+    var $popup = $("#link_info_popup");
+    var $button = $("#show_link_btn");
+    var $status = $("#copy_link_status");
+
+    if (!navigator.clipboard) {
+        alert("Copy is unavailable. Please copy the link manually.");
+        return;
+    }
+
+    navigator.clipboard.writeText(link).then(function() {
+        if ($popup.is(":visible")) {
+            $button.addClass("copied").attr("title", "Link copied!");
+            $status.show();
+        }
+    }).catch(function(error) {
+        console.error("Could not copy link:", error);
+        alert("Could not copy the link. Please copy it manually.");
+    });
+};
+
 OME.multi_key = function() {
     if (navigator.appVersion.indexOf("Mac")!=-1) {
         return "meta";
