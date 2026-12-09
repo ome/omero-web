@@ -34,26 +34,7 @@
         $("#scriptList.sub_menu").on('click', 'a', OME.openScriptWindow);
 
         $("#scriptList.sub_menu").on('click', 'a', function(event) {
-            var $a = $(event.target),
-                script_url = $a.attr('href');
-            if (script_url != "#") {
-                // Clicked on script - handled by OME.openScriptWindow above
-                $("#scriptList").hide();
-                return false;
-            }
-
-            // we have clicked on <a> within a <li>, with sibling <ul>
-            var $li = $a.parent(),
-                $ul = $li.children('ul');
-            if ($li.hasClass('menu_back')) {
-                $li.parent().parent().siblings().show();
-                $li.parent().hide();
-                $li.parent().siblings('a').show();
-            } else {
-                $ul.show();
-                $li.siblings().hide();
-                $a.hide();
-            }
+            $("#scriptList").hide();
         });
 
         $("#scriptButton").on('click',
