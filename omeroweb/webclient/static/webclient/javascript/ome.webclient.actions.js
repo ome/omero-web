@@ -32,7 +32,7 @@ OME.copyObjectLink = function(link) {
     var $status = $("#copy_link_status");
 
     if (!navigator.clipboard) {
-        alert("Copy is unavailable. Please copy the link manually.");
+        console.warn("Clipboard API is not available. Please copy the link manually.");
         return;
     }
 
@@ -43,7 +43,6 @@ OME.copyObjectLink = function(link) {
         }
     }).catch(function(error) {
         console.error("Could not copy link:", error);
-        alert("Could not copy the link. Please copy it manually.");
     });
 };
 
