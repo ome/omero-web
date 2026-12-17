@@ -429,6 +429,10 @@ $(function() {
             count = anns.Comments.length;
             unlink.push(count + " Comment" + (count > 1 ? "s" : ""));
         }
+        if (anns.KeyValuePairs.length > 0) {
+            count = anns.KeyValuePairs.length;
+            unlink.push(count + " Key-Value Pair" + (count > 1 ? "s" : ""));
+        }
         if (anns.Others > 0) {
             count = anns.Others;
             unlink.push(count + " Other" + (count > 1 ? "s" : ""));
