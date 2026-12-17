@@ -478,6 +478,7 @@ def graphResponseMarshal(conn, rsp):
         tags = {}
         files = {}
         comments = {}
+        key_value_pairs = {}
         others = 0
         annotationLinks = [
             "ome.model.annotations.ProjectAnnotationLink",
@@ -512,6 +513,9 @@ def graphResponseMarshal(conn, rsp):
                     elif isinstance(ann, omero.model.CommentAnnotationI):
                         text = unwrap(ann.getTextValue())
                         comments[ann.id.val] = {"id": ann.id.val, "text": text}
+                    elif isinstance(ann, omero.model.MapAnnotationI):
+                        kvs = [[kv.name, kv.value] for kv in ann.getMapValue()]
+                        key_value_pairs[ann.id.val] = {"id": ann.id.val, "values": kvs}
                     else:
                         others += 1
         # sort tags & comments
@@ -527,6 +531,7 @@ def graphResponseMarshal(conn, rsp):
             "Tags": tags,
             "Files": files,
             "Comments": comments,
+            "KeyValuePairs": list(key_value_pairs.values()),
             "Others": others,
         }
 
