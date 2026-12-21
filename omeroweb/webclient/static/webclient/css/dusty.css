@@ -140,6 +140,26 @@ button::-moz-focus-inner {
     .btn_hierarchy {background: url('../../webgateway/img/iconmonstr-sitemap-6-icon-16.png') center center no-repeat;}
     .btn_link {background: url('../../webgateway/img/icon_link.png')center center no-repeat;}
 
+
+	#show_link_btn.copied {
+		background-image:none;
+	}
+
+	#show_link_btn.copied span {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	#show_link_btn.copied span::after {
+		content: "\2713";
+		color: #27669e;
+		font-size: 18px;
+		font-weight: bold;
+		line-height: 1;
+	}
+
+	
 	.btn_fspath, .btn_link, .btn_add, .btn_hierarchy, .btn_extinfo {
 	    float:right;
 	    position: relative;

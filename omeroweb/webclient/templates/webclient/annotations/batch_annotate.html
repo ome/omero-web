@@ -60,14 +60,22 @@
                 var mapAnnsPane = new MapAnnsPane($("#mapAnnsPane"), annPaneData);
 
                 // show a link to the current objects
+
+                var linkButtonTitle = $("#show_link_btn").attr("title");
+
                 $("#show_link_btn").on('click', function(){
                     $("#link_info_popup").show();
                     var link_input = $("#link_info_popup input");
                     link_input.get(0).focus();
                     link_input.get(0).select();
+
+                    OME.copyObjectLink(link_input.val());
                 });
+
                 $("#link_info_popup img").on('click', function(){
                     $("#link_info_popup").hide();
+                    $("#copy_link_status").hide();
+                    $("#show_link_btn").removeClass("copied").attr("title", linkButtonTitle);
                 });
 
                 $(".tooltip_title").tooltip({
