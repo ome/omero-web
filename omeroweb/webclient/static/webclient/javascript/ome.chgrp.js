@@ -385,6 +385,7 @@ $(function() {
         }
     });
 
+    // NB: this function is also used by ome.chown.js
     window.OME.formatDryRun = function (dryRunData, showParents) {
         var html = "",
             move = [], count,
@@ -429,6 +430,10 @@ $(function() {
             count = anns.Comments.length;
             unlink.push(count + " Comment" + (count > 1 ? "s" : ""));
         }
+        if (anns.KeyValuePairs.length > 0) {
+            count = anns.KeyValuePairs.length;
+            unlink.push(count + " Key-Value Pair" + (count > 1 ? "s" : ""));
+        }
         if (anns.Others > 0) {
             count = anns.Others;
             unlink.push(count + " Other" + (count > 1 ? "s" : ""));
@@ -436,6 +441,11 @@ $(function() {
 
         if (unlink.length > 0) {
             html += "<br/><b style='font-weight: bold'>Not included:</b> " + unlink.join(", ");
+        }
+
+        if (dryRunData.deletedROIs && dryRunData.deletedROIs.length > 0) {
+            count = dryRunData.deletedROIs.length;
+            html += "<br/><b style='font-weight: bold'>Deleted:</b> " + count + " ROI" + (count > 1 ? "s" : "");
         }
         return html;
     }
