@@ -4,6 +4,17 @@ This document highlights steps that may need to be taken by developers
 when upgrading OMERO.web to ensure plugins or other customizations
 continue to function as expected.
 
+## OMERO.web 5.34.0
+
+### Third-party JavaScript libraries
+
+If your plugin or customizations depend on any of the following libraries, please
+make sure to check for breaking API or CSS changes.
+
+| Library           | Previous Version | Upgraded to | Link                             |
+|-------------------|------------------|-------------|----------------------------------|
+| underscore        | 1.13.6           | 1.13.8      | [https://underscorejs.org/](https://underscorejs.org/) |
+
 ## OMERO.web 5.31.0
 
 ### Django 5.2 support
