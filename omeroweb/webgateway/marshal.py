@@ -584,6 +584,12 @@ def graphResponseMarshal(conn, rsp):
             # E.g. 'Dataset' objects in 'Datasets'
             rv["unlinkedParents"][otype + "s"] = objs
 
+        # ROIs
+        if "ome.model.roi.Roi" in deleted:
+            rv["deletedROIs"] = deleted["ome.model.roi.Roi"]
+        else:
+            rv["deletedROIs"] = []
+
         for otype, objs in children.items():
             objs = list(objs.values())
             objs.sort(key=lambda x: x["name"])
