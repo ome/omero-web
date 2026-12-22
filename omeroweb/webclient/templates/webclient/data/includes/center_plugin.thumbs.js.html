@@ -60,6 +60,7 @@ $(document).ready(function() {
     var iconTmpl = _.template(tmplText);
     var headerText = $('#icon_header_template').html();
     var headerTmpl = _.template(headerText);
+    var pagingTmpl = _.template($('#icon_paging_template').html());
     // Variables for layout and thumbnail zooming
     var layout = "icon";
     var icon_styles = [];
@@ -295,6 +296,8 @@ $(document).ready(function() {
 
         var html = iconTmpl(json);
         $("#icon_table").html(html);
+        // Paging lives in the header toolbar, so refresh it with each render
+        $("#paging_container").html(pagingTmpl(json));
         // intial size
         setIconSize();
 

@@ -2413,7 +2413,7 @@ div.paging {
     font-size: 12px;
     text-align: center;
     margin: 0;
-    padding: 10px 0px 30px 0px;
+    padding: 4px 0px 30px 0px;
 }
 div.paging input.button_pagination {
     border: 0;
