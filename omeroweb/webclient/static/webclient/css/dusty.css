@@ -995,7 +995,7 @@ html .ui-widget-overlay {
  
 
 
-	#search input[type=text], .filtersearch input[type=text], #imagesPerRow {
+	#search input[type=text], .filtersearch input[type=text], #imagesPerRow, #scriptSearch{
 		-webkit-border-radius:50px;
 		-moz-border-radius:50px;
 		border-radius:50px;
